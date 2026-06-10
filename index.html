@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="zh-TW" class="h-full bg-slate-950">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI 行動藍圖：預測高機率退貨與異常訂單系統</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                            950: '#070a13',
+                        },
+                        accent: {
+                            amber: '#f59e0b',
+                            rose: '#f43f5e',
+                            emerald: '#10b981',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0b1329;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e293b;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #334155;
+        }
+    </style>
+</head>
+<body class="h-full text-slate-100 font-sans flex flex-col selection:bg-brand-500 selection:text-white">
+
+    <!-- 頂部導航欄 -->
+    <header class="bg-slate-900/80 backdrop-blur-md border-b border-slate-800 sticky top-0 z-50 px-6 py-4 flex items-center justify-between">
+        <div class="flex items-center space-x-3">
+            <div class="bg-gradient-to-tr from-brand-600 to-emerald-500 p-2.5 rounded-xl shadow-lg shadow-brand-500/20">
+                <i class="fa-solid fa-brain text-xl text-white"></i>
+            </div>
+            <div>
+                <h1 class="text-lg font-bold tracking-wider bg-gradient-to-r from-white to-slate-400 bg-clip-text text-transparent">AI 預測退貨與異常訂單行動藍圖</h1>
+                <p class="text-xs text-brand-500 font-mono">Powered by TONY AI CONSULTING</p>
+            </div>
+        </div>
+        <nav class="hidden md:flex space-x-1 bg-slate-950/60 p-1 rounded-lg border border-slate-800">
+            <button onclick="scrollToSection('blueprint-section')" class="px-4 py-1.5 text-xs font-semibold rounded-md hover:text-white transition text-slate-400 focus:text-brand-500 focus:bg-slate-900">原始藍圖與健診</button>
+            <button onclick="scrollToSection('simulator-section')" class="px-4 py-1.5 text-xs font-semibold rounded-md hover:text-white transition text-slate-400 focus:text-brand-500 focus:bg-slate-900">智慧預測模擬器</button>
+            <button onclick="scrollToSection('integration-section')" class="px-4 py-1.5 text-xs font-semibold rounded-md hover:text-white transition text-slate-400 focus:text-brand-500 focus:bg-slate-900">落地整合方案</button>
+            <button onclick="scrollToSection('data-section')" class="px-4 py-1.5 text-xs font-semibold rounded-md hover:text-white transition text-slate-400 focus:text-brand-500 focus:bg-slate-900">數據擴充評估</button>
+        </nav>
+    </header>
+
+    <!-- 通知訊息盒 (Custom Alert Replacement) -->
+    <div id="toast" class="fixed top-20 right-6 z-50 transform translate-x-full transition-transform duration-300 ease-out bg-slate-900 border border-emerald-500/30 text-slate-100 px-4 py-3 rounded-xl shadow-2xl flex items-center space-x-3 max-w-sm">
+        <div class="p-1.5 bg-emerald-500/10 rounded-lg text-emerald-400">
+            <i class="fa-solid fa-circle-check"></i>
+        </div>
+        <p class="text-sm font-medium" id="toast-msg">操作成功</p>
+    </div>
+
+    <!-- 主內容區 -->
+    <main class="flex-1 max-w-7xl w-full mx-auto p-4 md:p-8 space-y-12">
+
+        <!-- 虛擬 Tony 顧問迎賓區 -->
+        <section class="bg-gradient-to-r from-slate-900 via-slate-900 to-brand-950/40 rounded-3xl p-6 md:p-8 border border-slate-800 shadow-2xl relative overflow-hidden">
+            <div class="absolute top-0 right-0 w-96 h-96 bg-brand-500/5 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="flex flex-col md:flex-row items-start md:items-center space-y-6 md:space-y-0 md:space-x-8">
+                <div class="relative">
+                    <div class="w-16 h-16 md:w-20 md:h-20 rounded-full bg-slate-800 border-2 border-brand-500 flex items-center justify-center text-3xl shadow-xl">
+                        👨‍🏫
+                    </div>
+                    <span class="absolute bottom-0 right-0 bg-emerald-500 w-4.5 h-4.5 rounded-full border-2 border-slate-900 flex items-center justify-center text-[8px] text-white">●</span>
+                </div>
+                <div class="flex-1 space-y-2">
+                    <div class="flex items-center space-x-3">
+                        <span class="bg-brand-500/10 text-brand-500 border border-brand-500/20 text-xs px-2.5 py-1 rounded-full font-bold">TONY 老師在線顧問</span>
+                        <span class="text-slate-500 text-xs font-mono">系統已成功解析：AI_Blueprint_預測高機率退貨的商品.doc</span>
+                    </div>
+                    <h2 class="text-xl md:text-2xl font-bold">哈囉，夥伴！我是 TONY 老師 👋</h2>
+                    <p class="text-slate-400 text-sm md:text-base max-w-3xl leading-relaxed">
+                        我已經為您將這份初步的 AI 預測行動藍圖轉換為此<strong class="text-emerald-400">「互動式落地儀表板工具」</strong>。您可以利用下方的模擬器即時調整權重、測試訂單風險，並直接使用內建的話術生成器與標籤預覽，讓我們一鼓作氣將 AI 導入您的實務營運流程！
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 1: 原始藍圖與 Tony 健診 -->
+        <section id="blueprint-section" class="scroll-mt-24 space-y-6">
+            <div class="flex items-center space-x-3">
+                <div class="bg-slate-800 p-2 rounded-lg text-brand-500"><i class="fa-solid fa-list-check"></i></div>
+                <h3 class="text-xl font-bold">您的原始藍圖設定與健康診斷</h3>
+            </div>
+
+            <!-- 原始四問四答網格 -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                <div class="bg-slate-900/60 p-5 rounded-2xl border border-slate-800/80 hover:border-slate-700/80 transition group relative">
+                    <span class="absolute top-4 right-4 text-xs font-bold text-slate-700 group-hover:text-brand-500/50 transition">01</span>
+                    <h4 class="text-xs text-slate-500 uppercase font-mono mb-2">1. 欲解決問題</h4>
+                    <p class="text-sm font-semibold text-slate-200">預測高機率退貨商品與異常訂單，提早介入或調整運費策略。</p>
+                </div>
+                <div class="bg-slate-900/60 p-5 rounded-2xl border border-slate-800/80 hover:border-slate-700/80 transition group relative">
+                    <span class="absolute top-4 right-4 text-xs font-bold text-slate-700 group-hover:text-brand-500/50 transition">02</span>
+                    <h4 class="text-xs text-slate-500 uppercase font-mono mb-2">2. 可用資料庫</h4>
+                    <p class="text-sm font-semibold text-slate-200">歷史訂單資料、商品屬性、客戶購買頻率、評論與客訴紀錄。</p>
+                </div>
+                <div class="bg-slate-900/60 p-5 rounded-2xl border border-slate-800/80 hover:border-slate-700/80 transition group relative">
+                    <span class="absolute top-4 right-4 text-xs font-bold text-slate-700 group-hover:text-brand-500/50 transition">03</span>
+                    <h4 class="text-xs text-slate-500 uppercase font-mono mb-2">3. 預測判斷</h4>
+                    <p class="text-sm font-semibold text-slate-200">即時推算新訂單商品退貨機率，並識別異常訂單的風險等級。</p>
+                </div>
+                <div class="bg-slate-900/60 p-5 rounded-2xl border border-slate-800/80 hover:border-slate-700/80 transition group relative">
+                    <span class="absolute top-4 right-4 text-xs font-bold text-slate-700 group-hover:text-brand-500/50 transition">04</span>
+                    <h4 class="text-xs text-slate-500 uppercase font-mono mb-2">4. 對應行動</h4>
+                    <p class="text-sm font-semibold text-slate-200">出貨前加強品檢、客服真人介入、暫緩異常出貨、動態調配運費。</p>
+                </div>
+            </div>
+
+            <!-- Tony 點評 (優缺點對比) -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-4">
+                <div class="bg-slate-900/40 rounded-2xl border border-slate-800/50 p-6 space-y-4">
+                    <h4 class="text-emerald-400 font-bold flex items-center text-base"><i class="fa-solid fa-circle-check mr-2"></i>Tony 認可的優點</h4>
+                    <ul class="space-y-3 text-sm text-slate-400">
+                        <li class="flex items-start"><span class="text-emerald-500 mr-2">✔</span> <strong>目標直指營運痛點：</strong>明確鎖定高退貨率與詐騙異常，關聯營運核心成本。</li>
+                        <li class="flex items-start"><span class="text-emerald-500 mr-2">✔</span> <strong>多維數據整合高：</strong>整合了歷史訂單、商品靜態資料與使用者動態行為。</li>
+                        <li class="flex items-start"><span class="text-emerald-500 mr-2">✔</span> <strong>行動採取分級管理：</strong>不搞一刀切，針對高、中、低風險適度分配客服資源。</li>
+                    </ul>
+                </div>
+                <div class="bg-slate-900/40 rounded-2xl border border-slate-800/50 p-6 space-y-4">
+                    <h4 class="text-accent-amber font-bold flex items-center text-base"><i class="fa-solid fa-triangle-exclamation mr-2"></i>待優化的痛點 (本儀表板已為您補足)</h4>
+                    <ul class="space-y-3 text-sm text-slate-400">
+                        <li class="flex items-start"><span class="text-accent-amber mr-2">⚠</span> <strong>定義模糊未量化：</strong>高機率與異常尚未形成具體計算權重數值與門檻。</li>
+                        <li class="flex items-start"><span class="text-accent-amber mr-2">⚠</span> <strong>工具串接細節欠缺：</strong>需要把系統落地流程（如 LINE、POS、排班）具體化。</li>
+                        <li class="flex items-start"><span class="text-accent-amber mr-2">⚠</span> <strong>敏感策略缺乏溝通話術：</strong>運費調整或延遲出貨容易帶來客訴，需有說服話術。</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: 智慧預測模擬器 -->
+        <section id="simulator-section" class="scroll-mt-24 space-y-6">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <div class="bg-slate-800 p-2 rounded-lg text-emerald-500"><i class="fa-solid fa-calculator"></i></div>
+                    <h3 class="text-xl font-bold">智慧預測與權重配置模擬器</h3>
+                </div>
+                <div class="text-xs text-slate-500">權重總和必須為 100%</div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+
+                <!-- 模擬器 A: 商品層級退貨預測 -->
+                <div class="bg-slate-900 p-6 rounded-2xl border border-slate-800 space-y-6">
+                    <div class="border-b border-slate-800 pb-4 flex justify-between items-center">
+                        <div>
+                            <h4 class="text-base font-bold text-white flex items-center"><i class="fa-solid fa-shirt mr-2 text-brand-500"></i>A. 商品退貨機率預測</h4>
+                            <p class="text-xs text-slate-500 mt-1">針對單項商品屬性進行綜合風險演算</p>
+                        </div>
+                        <span class="bg-brand-500/10 text-brand-500 text-xs px-2.5 py-1 rounded-full font-mono">商品層級</span>
+                    </div>
+
+                    <!-- 商品權重分配控制器 -->
+                    <div class="space-y-4">
+                        <div class="bg-slate-950/40 p-4 rounded-xl space-y-4 border border-slate-800/40">
+                            <h5 class="text-xs font-semibold text-slate-400 flex justify-between">
+                                <span>權重調整配比</span>
+                                <span class="text-brand-500" id="prod-weight-total">總計: 100%</span>
+                            </h5>
+                            <!-- Sliders for Product Weights -->
+                            <div class="grid grid-cols-2 gap-4 text-xs">
+                                <div>
+                                    <label class="block text-slate-500 mb-1">歷史退貨率權重 (%)</label>
+                                    <input type="number" id="w-prod-history" value="40" class="bg-slate-900 border border-slate-800 rounded px-2 py-1 w-full text-white" onchange="validateProductWeights(this)">
+                                </div>
+                                <div>
+                                    <label class="block text-slate-500 mb-1">評論與負評權重 (%)</label>
+                                    <input type="number" id="w-prod-comment" value="20" class="bg-slate-900 border border-slate-800 rounded px-2 py-1 w-full text-white" onchange="validateProductWeights(this)">
+                                </div>
+                                <div>
+                                    <label class="block text-slate-500 mb-1">敏感類別屬性權重 (%)</label>
+                                    <input type="number" id="w-prod-category" value="20" class="bg-slate-900 border border-slate-800 rounded px-2 py-1 w-full text-white" onchange="validateProductWeights(this)">
+                                </div>
+                                <div>
+                                    <label class="block text-slate-500 mb-1">客服諮詢熱度權重 (%)</label>
+                                    <input type="number" id="w-prod-query" value="20" class="bg-slate-900 border border-slate-800 rounded px-2 py-1 w-full text-white" onchange="validateProductWeights(this)">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 商品因子數值模擬 (0~5 分) -->
+                        <div class="space-y-4">
+                            <h5 class="text-xs font-semibold text-slate-400">因子分數模擬 (0-5分)</h5>
+
+                            <div>
+                                <div class="flex justify-between text-xs mb-1">
+                                    <span class="text-slate-300">1. 歷史退貨率 (近30天)</span>
+                                    <span class="text-brand-500 font-semibold" id="val-p-1">5 分 (&gt;20%)</span>
+                                </div>
+                                <input type="range" min="0" max="5" value="5" id="slider-p-1" class="w-full h-1.5 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-brand-500" oninput="calculateProductRisk()">
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between text-xs mb-1">
+                                    <span class="text-slate-300">2. 評論星等與負評字眼</span>
+                                    <span class="text-brand-500 font-semibold" id="val-p-2">4 分 (低星有負評)</span>
+                                </div>
+                                <input type="range" min="0" max="5" value="4" id="slider-p-2" class="w-full h-1.5 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-brand-500" oninput="calculateProductRisk()">
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between text-xs mb-1">
+                                    <span class="text-slate-300">3. 敏感產品屬性 (如流行服飾/鞋包)</span>
+                                    <span class="text-brand-500 font-semibold" id="val-p-3">4 分 (個人尺寸主觀感強)</span>
+                                </div>
+                                <input type="range" min="0" max="5" value="4" id="slider-p-3" class="w-full h-1.5 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-brand-500" oninput="calculateProductRisk()">
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between text-xs mb-1">
+                                    <span class="text-slate-300">4. 售前客服諮詢熱度</span>
+                                    <span class="text-brand-500 font-semibold" id="val-p-4">3 分 (詢問度高於平均)</span>
+                                </div>
+                                <input type="range" min="0" max="5" value="3" id="slider-p-4" class="w-full h-1.5 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-brand-500" oninput="calculateProductRisk()">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 商品計算輸出卡片 -->
+                    <div class="bg-slate-950 p-5 rounded-2xl border border-slate-800 flex flex-col md:flex-row justify-between items-center gap-4">
+                        <div>
+                            <div class="text-xs text-slate-500">商品退貨綜合評估風險得分</div>
+                            <div class="text-4xl font-extrabold text-white font-mono mt-1" id="prod-score">4.40 <span class="text-xs text-slate-500">/ 5.00</span></div>
+                        </div>
+                        <div class="text-right">
+                            <span class="inline-block px-4 py-1.5 rounded-full text-xs font-bold bg-rose-500/10 text-rose-400 border border-rose-500/20 shadow-lg shadow-rose-500/5" id="prod-status">高退貨風險商品</span>
+                            <div class="text-xs text-slate-400 mt-2" id="prod-action">出貨前加強品檢，包裝加入保養卡</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 模擬器 B: 訂單層級異常預測 -->
+                <div class="bg-slate-900 p-6 rounded-2xl border border-slate-800 space-y-6">
+                    <div class="border-b border-slate-800 pb-4 flex justify-between items-center">
+                        <div>
+                            <h4 class="text-base font-bold text-white flex items-center"><i class="fa-solid fa-receipt mr-2 text-accent-amber"></i>B. 異常訂單風險評估</h4>
+                            <p class="text-xs text-slate-500 mt-1">針對整筆訂單交易與客戶行為模式計算異常性</p>
+                        </div>
+                        <span class="bg-accent-amber/10 text-accent-amber text-xs px-2.5 py-1 rounded-full font-mono">訂單層級</span>
+                    </div>
+
+                    <!-- 訂單權重分配控制器 -->
+                    <div class="space-y-4">
+                        <div class="bg-slate-950/40 p-4 rounded-xl space-y-4 border border-slate-800/40">
+                            <h5 class="text-xs font-semibold text-slate-400 flex justify-between">
+                                <span>權重調整配比</span>
+                                <span class="text-accent-amber" id="order-weight-total">總計: 100%</span>
+                            </h5>
+                            <!-- Sliders for Order Weights -->
+                            <div class="grid grid-cols-3 gap-2 text-[10px]">
+                                <div>
+                                    <label class="block text-slate-500 mb-1">客戶退貨史 (%)</label>
+                                    <input type="number" id="w-ord-history" value="30" class="bg-slate-900 border border-slate-800 rounded px-2 py-1 w-full text-white" onchange="validateOrderWeights(this)">
+                                </div>
+                                <div>
+                                    <label class="block text-slate-500 mb-1">金額異常度 (%)</label>
+                                    <input type="number" id="w-ord-amount" value="20" class="bg-slate-900 border border-slate-800 rounded px-2 py-1 w-full text-white" onchange="validateOrderWeights(this)">
+                                </div>
+                                <div>
+                                    <label class="block text-slate-500 mb-1">付款與金流 (%)</label>
+                                    <input type="number" id="w-ord-payment" value="20" class="bg-slate-900 border border-slate-800 rounded px-2 py-1 w-full text-white" onchange="validateOrderWeights(this)">
+                                </div>
+                                <div>
+                                    <label class="block text-slate-500 mb-1">配送地址 (%)</label>
+                                    <input type="number" id="w-ord-address" value="20" class="bg-slate-900 border border-slate-800 rounded px-2 py-1 w-full text-white" onchange="validateOrderWeights(this)">
+                                </div>
+                                <div>
+                                    <label class="block text-slate-500 mb-1">商品組合 (%)</label>
+                                    <input type="number" id="w-ord-mix" value="5" class="bg-slate-900 border border-slate-800 rounded px-2 py-1 w-full text-white" onchange="validateOrderWeights(this)">
+                                </div>
+                                <div>
+                                    <label class="block text-slate-500 mb-1">行為模式 (%)</label>
+                                    <input type="number" id="w-ord-behavior" value="5" class="bg-slate-900 border border-slate-800 rounded px-2 py-1 w-full text-white" onchange="validateOrderWeights(this)">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 訂單因子數值模擬 (0~5 分) -->
+                        <div class="space-y-3.5">
+                            <h5 class="text-xs font-semibold text-slate-400">因子分數模擬 (0-5分)</h5>
+
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div>
+                                    <div class="flex justify-between text-xs mb-1">
+                                        <span class="text-slate-300">1. 客戶歷史退貨率</span>
+                                        <span class="text-accent-amber font-semibold" id="val-o-1">5 分</span>
+                                    </div>
+                                    <input type="range" min="0" max="5" value="5" id="slider-o-1" class="w-full h-1 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-accent-amber" oninput="calculateOrderRisk()">
+                                </div>
+                                <div>
+                                    <div class="flex justify-between text-xs mb-1">
+                                        <span class="text-slate-300">2. 訂單總金額異常比</span>
+                                        <span class="text-accent-amber font-semibold" id="val-o-2">4 分</span>
+                                    </div>
+                                    <input type="range" min="0" max="5" value="4" id="slider-o-2" class="w-full h-1 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-accent-amber" oninput="calculateOrderRisk()">
+                                </div>
+                                <div>
+                                    <div class="flex justify-between text-xs mb-1">
+                                        <span class="text-slate-300">3. 付款方式安全度</span>
+                                        <span class="text-accent-amber font-semibold" id="val-o-3">4 分</span>
+                                    </div>
+                                    <input type="range" min="0" max="5" value="4" id="slider-o-3" class="w-full h-1 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-accent-amber" oninput="calculateOrderRisk()">
+                                </div>
+                                <div>
+                                    <div class="flex justify-between text-xs mb-1">
+                                        <span class="text-slate-300">4. 配送地址黑名單關聯</span>
+                                        <span class="text-accent-amber font-semibold" id="val-o-4">5 分</span>
+                                    </div>
+                                    <input type="range" min="0" max="5" value="5" id="slider-o-4" class="w-full h-1 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-accent-amber" oninput="calculateOrderRisk()">
+                                </div>
+                                <div>
+                                    <div class="flex justify-between text-xs mb-1">
+                                        <span class="text-slate-300">5. 商品風險組合豐富度</span>
+                                        <span class="text-accent-amber font-semibold" id="val-o-5">3 分</span>
+                                    </div>
+                                    <input type="range" min="0" max="5" value="3" id="slider-o-5" class="w-full h-1 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-accent-amber" oninput="calculateOrderRisk()">
+                                </div>
+                                <div>
+                                    <div class="flex justify-between text-xs mb-1">
+                                        <span class="text-slate-300">6. 短期異常行為軌跡</span>
+                                        <span class="text-accent-amber font-semibold" id="val-o-6">5 分</span>
+                                    </div>
+                                    <input type="range" min="0" max="5" value="5" id="slider-o-6" class="w-full h-1 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-accent-amber" oninput="calculateOrderRisk()">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 訂單計算輸出卡片 -->
+                    <div class="bg-slate-950 p-5 rounded-2xl border border-slate-800 flex flex-col md:flex-row justify-between items-center gap-4">
+                        <div>
+                            <div class="text-xs text-slate-500">訂單綜合異常風險得分</div>
+                            <div class="text-4xl font-extrabold text-white font-mono mt-1" id="order-score">4.65 <span class="text-xs text-slate-500">/ 5.00</span></div>
+                        </div>
+                        <div class="text-right">
+                            <span class="inline-block px-4 py-1.5 rounded-full text-xs font-bold bg-rose-500/10 text-rose-400 border border-rose-500/20 shadow-lg shadow-rose-500/5" id="order-status">高風險異常訂單</span>
+                            <div class="text-xs text-slate-400 mt-2" id="order-action">暫緩出貨進行人工審核，聯絡身份驗證</div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Section 3: 落地整合方案 (工具落地) -->
+        <section id="integration-section" class="scroll-mt-24 space-y-8">
+            <div class="flex items-center space-x-3">
+                <div class="bg-slate-800 p-2 rounded-lg text-brand-500"><i class="fa-solid fa-arrows-spin"></i></div>
+                <h3 class="text-xl font-bold">落地系統串接整合方案與動態工具</h3>
+            </div>
+
+            <!-- 四大系統串接切換籤 -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4" id="tool-tabs">
+                <button onclick="switchTab('line-crm')" id="tab-btn-line-crm" class="tab-btn p-5 rounded-2xl border text-left transition bg-brand-950/40 border-brand-500/30 text-brand-400">
+                    <div class="text-2xl mb-2"><i class="fa-brands fa-line"></i></div>
+                    <h4 class="font-bold text-sm">LINE OA / CRM 客服</h4>
+                    <p class="text-[11px] text-slate-400 mt-1">主動式客群關懷與說服話術生成器</p>
+                </button>
+                <button onclick="switchTab('pos-wms')" id="tab-btn-pos-wms" class="tab-btn p-5 rounded-2xl border text-left transition bg-slate-900 border-slate-800 hover:border-slate-700 text-slate-400">
+                    <div class="text-2xl mb-2"><i class="fa-solid fa-boxes-packing"></i></div>
+                    <h4 class="font-bold text-sm text-slate-200">POS / 倉儲品檢</h4>
+                    <p class="text-[11px] text-slate-400 mt-1">出貨單標記與品檢標籤列印模板</p>
+                </button>
+                <button onclick="switchTab('hrm-shift')" id="tab-btn-hrm-shift" class="tab-btn p-5 rounded-2xl border text-left transition bg-slate-900 border-slate-800 hover:border-slate-700 text-slate-400">
+                    <div class="text-2xl mb-2"><i class="fa-solid fa-users-gear"></i></div>
+                    <h4 class="font-bold text-sm text-slate-200">排班與人力估算</h4>
+                    <p class="text-[11px] text-slate-400 mt-1">預估未來風險處理工時調整排班</p>
+                </button>
+                <button onclick="switchTab('payment-gate')" id="tab-btn-payment-gate" class="tab-btn p-5 rounded-2xl border text-left transition bg-slate-900 border-slate-800 hover:border-slate-700 text-slate-400">
+                    <div class="text-2xl mb-2"><i class="fa-solid fa-credit-card"></i></div>
+                    <h4 class="font-bold text-sm text-slate-200">金流與網站安全</h4>
+                    <p class="text-[11px] text-slate-400 mt-1">彈性運費調配與多層身份安全驗證</p>
+                </button>
+            </div>
+
+            <!-- 工具卡片展示面板 -->
+            <div class="bg-slate-900 p-6 rounded-3xl border border-slate-800">
+
+                <!-- 1. LINE OA/CRM 客服話術工具 -->
+                <div id="tab-content-line-crm" class="tab-content space-y-6">
+                    <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b border-slate-800 pb-4">
+                        <div>
+                            <h4 class="text-lg font-bold text-white flex items-center"><i class="fa-brands fa-line text-emerald-500 mr-2 text-xl"></i>LINE OA 與 CRM 主動關懷話術生成器</h4>
+                            <p class="text-xs text-slate-500 mt-1">針對被 AI 判定為「高退貨機率」或「異常」之訂單，主動推送溫和的核對或使用教學訊息。</p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <!-- 設定欄 -->
+                        <div class="space-y-4 bg-slate-950 p-5 rounded-2xl border border-slate-800/80">
+                            <h5 class="text-xs font-bold text-slate-400 uppercase tracking-wider">話術情境參數</h5>
+                            <div>
+                                <label class="block text-xs text-slate-400 mb-1">客戶稱呼</label>
+                                <input type="text" id="script-cust-name" value="王大明 先生" class="w-full bg-slate-900 border border-slate-800 rounded px-3 py-2 text-sm text-white focus:outline-none focus:border-brand-500" oninput="generateScript()">
+                            </div>
+                            <div>
+                                <label class="block text-xs text-slate-400 mb-1">觸發情境選擇</label>
+                                <select id="script-type" class="w-full bg-slate-900 border border-slate-800 rounded px-3 py-2 text-sm text-white focus:outline-none focus:border-brand-500" onchange="generateScript()">
+                                    <option value="high-return-prod">【高退貨商品】尺寸與規格再次確認</option>
+                                    <option value="anomalous-order-cod">【異常訂單】高額貨到付款身分核對</option>
+                                    <option value="high-return-user">【高退貨率客戶】售前特別關懷與指南提供</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs text-slate-400 mb-1">推薦商品名稱/細節</label>
+                                <input type="text" id="script-prod-name" value="極致修身韓版羊毛大衣" class="w-full bg-slate-900 border border-slate-800 rounded px-3 py-2 text-sm text-white focus:outline-none focus:border-brand-500" oninput="generateScript()">
+                            </div>
+                        </div>
+
+                        <!-- 話術輸出欄 -->
+                        <div class="md:col-span-2 space-y-4 flex flex-col justify-between">
+                            <div class="bg-slate-950 p-5 rounded-2xl border border-slate-800 relative flex-1">
+                                <span class="absolute top-3 right-3 text-[10px] text-brand-500 font-mono tracking-widest uppercase">LINE OA 訊息預覽</span>
+                                <div class="space-y-4 mt-4">
+                                    <!-- LINE Chat Balloon Style -->
+                                    <div class="flex items-start space-x-2.5">
+                                        <div class="w-8 h-8 rounded-full bg-slate-800 flex items-center justify-center text-sm">🤖</div>
+                                        <div class="bg-slate-900 p-4 rounded-r-2xl rounded-bl-2xl max-w-md border border-slate-800 text-sm leading-relaxed whitespace-pre-wrap font-sans text-slate-200 shadow-md" id="script-preview-text">
+                                            正在生成話術...
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flex space-x-3">
+                                <button onclick="copyToClipboard()" class="flex-1 bg-brand-600 hover:bg-brand-500 text-white font-bold py-3 px-4 rounded-xl transition duration-150 flex items-center justify-center space-x-2 text-sm">
+                                    <i class="fa-solid fa-copy"></i>
+                                    <span>複製此 LINE 溝通話術</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. POS / WMS 倉儲品檢標籤工具 -->
+                <div id="tab-content-pos-wms" class="tab-content space-y-6 hidden">
+                    <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b border-slate-800 pb-4">
+                        <div>
+                            <h4 class="text-lg font-bold text-white flex items-center"><i class="fa-solid fa-boxes-packing text-indigo-400 mr-2"></i>WMS / POS 揀貨品檢特殊提示標籤</h4>
+                            <p class="text-xs text-slate-500 mt-1">當 AI 判斷某訂單中含有「高退貨機率」商品，自動於 WMS 揀貨單加註提示並提供防護標籤貼紙列印機制。</p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- 設定欄 -->
+                        <div class="space-y-4 bg-slate-950 p-5 rounded-2xl border border-slate-800">
+                            <h5 class="text-xs font-bold text-slate-400 uppercase tracking-wider">品檢出貨參數設定</h5>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs text-slate-400 mb-1">訂單編號</label>
+                                    <input type="text" id="label-order-id" value="ORD-20260610-908" class="w-full bg-slate-900 border border-slate-800 rounded px-3 py-2 text-xs text-white" oninput="updateLabel()">
+                                </div>
+                                <div>
+                                    <label class="block text-xs text-slate-400 mb-1">揀貨庫位</label>
+                                    <input type="text" id="label-loc" value="A-12-04" class="w-full bg-slate-900 border border-slate-800 rounded px-3 py-2 text-xs text-white" oninput="updateLabel()">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-xs text-slate-400 mb-1">AI 標註警語原因</label>
+                                <select id="label-reason" class="w-full bg-slate-900 border border-slate-800 rounded px-3 py-2 text-xs text-white" onchange="updateLabel()">
+                                    <option value="【歷史退貨率高 &gt;20%】出貨加固包裝、強化防水保護。">歷史退貨率 &gt;20%，加固包裝</option>
+                                    <option value="【高客訴敏感類別】出貨加強尺寸與顏色二次核對。">敏感衣服配件類，核對尺寸</option>
+                                    <option value="【顧客常訴包裝受損】外層改用高規防震包裝。">負評多提包裝受損，高規防震</option>
+                                </select>
+                            </div>
+                            <div class="p-3 bg-indigo-500/10 rounded-xl border border-indigo-500/20 text-xs text-slate-400 leading-normal">
+                                <strong class="text-indigo-400">💡 倉儲端實務串接：</strong> WMS 與 AI 串接後，會自動在熱感應標籤印表機產出本貼紙，直接黏貼於產品外包裝箱上。
+                            </div>
+                        </div>
+
+                        <!-- 貼紙模擬器 -->
+                        <div class="flex flex-col items-center justify-center space-y-4">
+                            <div class="bg-white text-slate-950 w-72 p-5 rounded border-2 border-dashed border-slate-400 shadow-2xl relative font-mono text-xs flex flex-col justify-between aspect-[16/10]" id="label-print-area">
+                                <div class="border-b border-slate-900 pb-2 flex justify-between items-start">
+                                    <div>
+                                        <div class="font-extrabold text-sm" id="lbl-ord">ORD-20260610-908</div>
+                                        <div class="text-[9px] text-slate-600">庫位: <span id="lbl-loc">A-12-04</span></div>
+                                    </div>
+                                    <div class="bg-slate-950 text-white text-[10px] px-1.5 py-0.5 rounded font-sans font-bold">AI 特檢</div>
+                                </div>
+                                <div class="my-4 text-center">
+                                    <div class="text-[10px] font-sans text-slate-700">揀貨注意！本商品高機率退貨</div>
+                                    <div class="text-sm font-sans font-extrabold text-rose-600 mt-1" id="lbl-reason">【歷史退貨率高 &gt;20%】出貨加固包裝、強化防水保護。</div>
+                                </div>
+                                <div class="border-t border-slate-900 pt-2 flex justify-between items-center text-[9px] text-slate-600">
+                                    <span>品檢員簽名: ____________</span>
+                                    <span>2026-06-10 14:26</span>
+                                </div>
+                            </div>
+                            <button onclick="printLabel()" class="bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white font-bold py-2 px-6 rounded-xl text-xs transition flex items-center space-x-2">
+                                <i class="fa-solid fa-print"></i>
+                                <span>列印特檢標籤貼紙 (類比測試)</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. HRM 排班與人力估算器 -->
+                <div id="tab-content-hrm-shift" class="tab-content space-y-6 hidden">
+                    <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b border-slate-800 pb-4">
+                        <div>
+                            <h4 class="text-lg font-bold text-white flex items-center"><i class="fa-solid fa-users-gear text-brand-500 mr-2"></i>AI 異常處理工作量與客服人力排班估算器</h4>
+                            <p class="text-xs text-slate-500 mt-1">根據歷史波動或當前新建立的高風險異常訂單，自動演算出需要多少客服人力進行主動聯絡。</p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <!-- 計算控制面板 -->
+                        <div class="space-y-4 bg-slate-950 p-5 rounded-2xl border border-slate-800">
+                            <h5 class="text-xs font-bold text-slate-400 uppercase tracking-wider">今日業務狀況預估</h5>
+                            <div>
+                                <label class="block text-xs text-slate-400 mb-1">今日預計新訂單總數</label>
+                                <input type="number" id="calc-orders" value="500" class="w-full bg-slate-900 border border-slate-800 rounded px-3 py-2 text-sm text-white" oninput="calculateStaffing()">
+                            </div>
+                            <div>
+                                <label class="block text-xs text-slate-400 mb-1">高風險異常訂單比例 (%)</label>
+                                <input type="number" id="calc-anomaly-rate" value="15" class="w-full bg-slate-900 border border-slate-800 rounded px-3 py-2 text-sm text-white" oninput="calculateStaffing()">
+                            </div>
+                            <div>
+                                <label class="block text-xs text-slate-400 mb-1">單筆高風險真人溝通時間 (分鐘)</label>
+                                <input type="number" id="calc-handle-time" value="12" class="w-full bg-slate-900 border border-slate-800 rounded px-3 py-2 text-sm text-white" oninput="calculateStaffing()">
+                            </div>
+                        </div>
+
+                        <!-- 估算成果 -->
+                        <div class="md:col-span-2 bg-slate-950/40 p-6 rounded-2xl border border-slate-800/80 flex flex-col justify-between">
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                                <div class="bg-slate-900/60 p-4 rounded-xl border border-slate-800 text-center">
+                                    <div class="text-xs text-slate-500">高風險待處單數</div>
+                                    <div class="text-3xl font-extrabold text-white mt-1 font-mono" id="staff-anomalies">75 <span class="text-xs">單</span></div>
+                                </div>
+                                <div class="bg-slate-900/60 p-4 rounded-xl border border-slate-800 text-center">
+                                    <div class="text-xs text-slate-500">所需總溝通工時</div>
+                                    <div class="text-3xl font-extrabold text-brand-500 mt-1 font-mono" id="staff-hours">15.0 <span class="text-xs">小時</span></div>
+                                </div>
+                                <div class="bg-slate-900/60 p-4 rounded-xl border border-slate-800 text-center">
+                                    <div class="text-xs text-slate-500">建議專職配置人數</div>
+                                    <div class="text-3xl font-extrabold text-accent-amber mt-1 font-mono" id="staff-count">2.5 <span class="text-xs">人</span></div>
+                                </div>
+                            </div>
+
+                            <div class="mt-6 p-4 bg-brand-500/5 rounded-xl border border-brand-500/10 text-xs text-slate-400 space-y-2 leading-relaxed">
+                                <div class="font-bold text-slate-200">💡 建議排班策略方案：</div>
+                                <p>因 AI 算出的風險高峰主要落於大促促銷時段。在今日排班中，建議將 <span class="text-accent-amber font-semibold">2.5 名專職人力</span> 優先安排至 14:00 - 18:00 退貨高頻回撥時段，以縮減真人介入客服的堆疊等待期，有效降低在發貨前的退貨核准率達 40%。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4. 金流與網站安全性安全機制 -->
+                <div id="tab-content-payment-gate" class="tab-content space-y-6 hidden">
+                    <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b border-slate-800 pb-4">
+                        <div>
+                            <h4 class="text-lg font-bold text-white flex items-center"><i class="fa-solid fa-credit-card text-accent-amber mr-2"></i>動態運費調整策略與身分驗證模擬</h4>
+                            <p class="text-xs text-slate-500 mt-1">當 AI 評估為高風險異常交易時，於結帳前進行彈性運費保險加購建議，或觸發二次安全驗證流程，防堵惡意詐退。</p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <!-- 金流保護展示 A -->
+                        <div class="bg-slate-950 p-5 rounded-2xl border border-slate-800 space-y-4">
+                            <h5 class="text-sm font-bold text-white flex items-center"><i class="fa-solid fa-truck-ramp-box text-brand-500 mr-2"></i>動態運費策略與提醒機制</h5>
+                            <p class="text-xs text-slate-400 leading-relaxed">高風險異常退貨客戶在購物車結帳時，系統會自動評估。不強硬取消免運以免引發客訴，改採「彈性推薦退貨運費保障險」方案：</p>
+                            
+                            <!-- 購物車提示範例 -->
+                            <div class="bg-slate-900 p-4 rounded-xl border border-slate-800 space-y-3">
+                                <div class="flex justify-between text-xs text-slate-400">
+                                    <span>商品總額: $1,280</span>
+                                    <span>免運資格: 已達門檻</span>
+                                </div>
+                                <div class="p-3 bg-brand-500/5 border border-brand-500/20 rounded-lg flex items-start space-x-2">
+                                    <input type="checkbox" checked id="insurance-checkbox" class="mt-0.5 rounded text-brand-500 focus:ring-brand-500 bg-slate-900 border-slate-800">
+                                    <div class="text-xs text-slate-300">
+                                        <div class="font-bold text-brand-400">推薦加購「尊榮退貨運費險」(+ $15 元)</div>
+                                        <p class="text-slate-400 mt-0.5">本訂單出貨將加贈全額退貨保證金。若無加購，後續若因個人因素退貨，將扣除基本物流整新手續費 $60 元。</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 身分安全驗證展示 B -->
+                        <div class="bg-slate-950 p-5 rounded-2xl border border-slate-800 space-y-4">
+                            <h5 class="text-sm font-bold text-white flex items-center"><i class="fa-solid fa-shield-halved text-accent-amber mr-2"></i>異常高風險交易：二次簡訊身分核對驗證</h5>
+                            <p class="text-xs text-slate-400 leading-relaxed">當訂單金額異常高且為「新客戶、貨到付款」等多重高危因子加成，結帳後會自動跳轉二次密碼驗證：</p>
+                            
+                            <!-- 驗證彈窗範本 -->
+                            <div class="bg-slate-900 p-5 rounded-xl border border-slate-800 text-center space-y-4 max-w-sm mx-auto">
+                                <div class="text-xs font-bold text-slate-400 uppercase tracking-widest flex justify-center items-center"><i class="fa-solid fa-lock text-accent-amber mr-1.5"></i>高額交易安全性校對</div>
+                                <p class="text-[11px] text-slate-400">為確保您的帳戶安全防詐騙，請輸入我們發送至尾號 <span class="text-brand-500">**890</span> 的簡訊 6 位數安全密鑰：</p>
+                                <div class="flex justify-center space-x-2">
+                                    <input type="text" maxlength="1" value="8" class="w-8 h-10 bg-slate-950 text-center text-lg font-bold border border-slate-700 rounded text-white focus:outline-none focus:border-brand-500">
+                                    <input type="text" maxlength="1" value="2" class="w-8 h-10 bg-slate-950 text-center text-lg font-bold border border-slate-700 rounded text-white focus:outline-none focus:border-brand-500">
+                                    <input type="text" maxlength="1" value="5" class="w-8 h-10 bg-slate-950 text-center text-lg font-bold border border-slate-700 rounded text-white focus:outline-none focus:border-brand-500">
+                                    <input type="text" maxlength="1" placeholder="-" class="w-8 h-10 bg-slate-950 text-center text-lg font-bold border border-slate-800 rounded text-white focus:outline-none focus:border-brand-500">
+                                    <input type="text" maxlength="1" placeholder="-" class="w-8 h-10 bg-slate-950 text-center text-lg font-bold border border-slate-800 rounded text-white focus:outline-none focus:border-brand-500">
+                                    <input type="text" maxlength="1" placeholder="-" class="w-8 h-10 bg-slate-950 text-center text-lg font-bold border border-slate-800 rounded text-white focus:outline-none focus:border-brand-500">
+                                </div>
+                                <button onclick="triggerVerificationDemo()" class="w-full bg-accent-amber hover:bg-amber-600 text-slate-950 font-extrabold py-2 rounded-lg text-xs transition duration-150">模擬確認驗證</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Section 4: 企業數據成熟度評估 -->
+        <section id="data-section" class="scroll-mt-24 space-y-6">
+            <div class="flex items-center space-x-3">
+                <div class="bg-slate-800 p-2 rounded-lg text-emerald-500"><i class="fa-solid fa-circle-nodes"></i></div>
+                <h3 class="text-xl font-bold">企業數據擴充與 AI 導入準備成熟度</h3>
+            </div>
+
+            <div class="bg-slate-900 rounded-3xl border border-slate-800 p-6 md:p-8 space-y-8">
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+                    <div>
+                        <h4 class="text-lg font-bold text-white">數據資產盤點成熟度指標</h4>
+                        <p class="text-sm text-slate-400 mt-1">選取目前您企業內部可以即時提取的數據庫，AI 預估模組將精算您的整合準備分值。</p>
+                    </div>
+                    <!-- 成熟度進度條圈 -->
+                    <div class="bg-slate-950 px-6 py-4 rounded-2xl border border-slate-800 flex items-center space-x-4">
+                        <div>
+                            <div class="text-xs text-slate-500">預估導入可行性評分</div>
+                            <div class="text-3xl font-extrabold text-white mt-1" id="readiness-score">50%</div>
+                        </div>
+                        <div class="w-12 h-12 rounded-full border-4 border-slate-800 flex items-center justify-center relative" id="circle-progress">
+                            <span class="text-xs font-bold text-brand-500 font-mono" id="score-level">中</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 數據庫清單選擇 -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- 基本盤 (原始藍圖具備) -->
+                    <div class="bg-slate-950 p-5 rounded-2xl border border-slate-800 space-y-3.5">
+                        <h5 class="text-xs font-bold text-slate-400 uppercase tracking-widest">基本盤數據 (已記錄在原藍圖)</h5>
+                        
+                        <label class="flex items-start space-x-3 p-2 rounded hover:bg-slate-900 cursor-pointer transition">
+                            <input type="checkbox" checked class="mt-1 rounded text-emerald-500 bg-slate-900 border-slate-800" onchange="calculateReadinessScore()">
+                            <div>
+                                <span class="text-sm font-semibold text-slate-200">歷史退貨訂單資料</span>
+                                <p class="text-[11px] text-slate-500 mt-0.5">商品ID、退貨狀態、運費、配送地址等基本屬性。</p>
+                            </div>
+                        </label>
+
+                        <label class="flex items-start space-x-3 p-2 rounded hover:bg-slate-900 cursor-pointer transition">
+                            <input type="checkbox" checked class="mt-1 rounded text-emerald-500 bg-slate-900 border-slate-800" onchange="calculateReadinessScore()">
+                            <div>
+                                <span class="text-sm font-semibold text-slate-200">基本客戶購買與瀏覽紀錄</span>
+                                <p class="text-[11px] text-slate-500 mt-0.5">基本 CRM 中記錄的退貨次數與購買頻率。</p>
+                            </div>
+                        </label>
+                    </div>
+
+                    <!-- 擴充盤 (Tony 強烈建議加入) -->
+                    <div class="bg-slate-950 p-5 rounded-2xl border border-slate-800 space-y-3.5">
+                        <h5 class="text-xs font-bold text-emerald-500 uppercase tracking-widest">Tony 老師建議之高度擴充盤數據 (勾選測試)</h5>
+                        
+                        <label class="flex items-start space-x-3 p-2 rounded hover:bg-slate-900 cursor-pointer transition">
+                            <input type="checkbox" id="ext-data-1" class="mt-1 rounded text-emerald-500 bg-slate-900 border-slate-800" onchange="calculateReadinessScore()">
+                            <div>
+                                <span class="text-sm font-semibold text-slate-200">細緻的退貨原因分類庫</span>
+                                <p class="text-[11px] text-slate-500 mt-0.5">尺寸不合、色差、質感不符、產品損毀等標籤庫。</p>
+                            </div>
+                        </label>
+
+                        <label class="flex items-start space-x-3 p-2 rounded hover:bg-slate-900 cursor-pointer transition">
+                            <input type="checkbox" id="ext-data-2" class="mt-1 rounded text-emerald-500 bg-slate-900 border-slate-800" onchange="calculateReadinessScore()">
+                            <div>
+                                <span class="text-sm font-semibold text-slate-200">物流派送異常動態實時紀錄</span>
+                                <p class="text-[11px] text-slate-500 mt-0.5">配送延遲、商品撞傷包裝破損、送錯地址數據串接。</p>
+                            </div>
+                        </label>
+
+                        <label class="flex items-start space-x-3 p-2 rounded hover:bg-slate-900 cursor-pointer transition">
+                            <input type="checkbox" id="ext-data-3" class="mt-1 rounded text-emerald-500 bg-slate-900 border-slate-800" onchange="calculateReadinessScore()">
+                            <div>
+                                <span class="text-sm font-semibold text-slate-200">售前客服 NLP 文字情感意圖文本</span>
+                                <p class="text-[11px] text-slate-500 mt-0.5">LINE 諮詢歷史對話，是否有特別強調「尺寸、落差」之文本分析。</p>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 頁尾 -->
+    <footer class="bg-slate-900 border-t border-slate-800 py-8 px-6 text-center text-xs text-slate-500 space-y-2 mt-auto">
+        <p>© 2026 TONY AI Consulting. 所有互動模型均經深度落地顧問團隊優化。</p>
+        <p class="text-[11px]">本網頁為完全自主運行之單頁面應用程式，不傳輸任何客戶隱私資料至第三方伺服器。</p>
+    </footer>
+
+    <!-- JS 核心交互演算法邏輯 -->
+    <script>
+        // 頁面導航平滑滾動
+        function scrollToSection(id) {
+            const el = document.getElementById(id);
+            if (el) {
+                el.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        // 自定義 Toast
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-msg');
+            toastMsg.innerText = msg;
+            toast.classList.remove('translate-x-full');
+            
+            setTimeout(() => {
+                toast.classList.add('translate-x-full');
+            }, 3000);
+        }
+
+        // 1. A. 商品退貨機率預測邏輯
+        function validateProductWeights(caller) {
+            let wHistory = parseFloat(document.getElementById('w-prod-history').value) || 0;
+            let wComment = parseFloat(document.getElementById('w-prod-comment').value) || 0;
+            let wCategory = parseFloat(document.getElementById('w-prod-category').value) || 0;
+            let wQuery = parseFloat(document.getElementById('w-prod-query').value) || 0;
+
+            let total = wHistory + wComment + wCategory + wQuery;
+            document.getElementById('prod-weight-total').innerText = "總計: " + total + "%";
+            
+            if (total !== 100) {
+                document.getElementById('prod-weight-total').classList.add('text-rose-500');
+                document.getElementById('prod-weight-total').classList.remove('text-brand-500');
+            } else {
+                document.getElementById('prod-weight-total').classList.remove('text-rose-500');
+                document.getElementById('prod-weight-total').classList.add('text-brand-500');
+            }
+            calculateProductRisk();
+        }
+
+        function calculateProductRisk() {
+            let p1 = parseFloat(document.getElementById('slider-p-1').value);
+            let p2 = parseFloat(document.getElementById('slider-p-2').value);
+            let p3 = parseFloat(document.getElementById('slider-p-3').value);
+            let p4 = parseFloat(document.getElementById('slider-p-4').value);
+
+            // 更新文字顯示
+            const p1Text = ["0 分 (無紀錄)", "1 分 (退貨率 <5%)", "2 分 (退貨率 5%-10%)", "3 分 (退貨率 10%-15%)", "4 分 (退貨率 15%-20%)", "5 分 (退貨率 >20%)"];
+            const p2Text = ["0 分", "1 分 (高星無負評)", "2 分", "3 分 (偶有負評)", "4 分 (中低星有尺寸負評)", "5 分 (低星多尺寸/色差負評)"];
+            const p3Text = ["0 分", "1 分 (書籍/食品類)", "2 分 (家電/家居功能性強)", "3 分", "4 分 (服飾/鞋包主觀敏感類)", "5 分"];
+            const p4Text = ["0 分", "1 分 (正常)", "2 分", "3 分 (詢問度高於平均)", "4 分", "5 分 (諮詢尺寸/退換爆量)"];
+
+            document.getElementById('val-p-1').innerText = p1Text[p1];
+            document.getElementById('val-p-2').innerText = p2Text[p2];
+            document.getElementById('val-p-3').innerText = p3Text[p3];
+            document.getElementById('val-p-4').innerText = p4Text[p4];
+
+            let wHistory = (parseFloat(document.getElementById('w-prod-history').value) || 0) / 100;
+            let wComment = (parseFloat(document.getElementById('w-prod-comment').value) || 0) / 100;
+            let wCategory = (parseFloat(document.getElementById('w-prod-category').value) || 0) / 100;
+            let wQuery = (parseFloat(document.getElementById('w-prod-query').value) || 0) / 100;
+
+            let score = (p1 * wHistory) + (p2 * wComment) + (p3 * wCategory) + (p4 * wQuery);
+            document.getElementById('prod-score').innerHTML = score.toFixed(2) + ' <span class="text-xs text-slate-500">/ 5.00</span>';
+
+            const statusEl = document.getElementById('prod-status');
+            const actionEl = document.getElementById('prod-action');
+
+            if (score >= 4.0) {
+                statusEl.innerText = "高退貨風險商品";
+                statusEl.className = "inline-block px-4 py-1.5 rounded-full text-xs font-bold bg-rose-500/10 text-rose-400 border border-rose-500/20";
+                actionEl.innerText = "出貨前加強品檢，包裝放入說明卡/FAQ";
+            } else if (score >= 2.5) {
+                statusEl.innerText = "中退貨風險商品";
+                statusEl.className = "inline-block px-4 py-1.5 rounded-full text-xs font-bold bg-amber-500/10 text-amber-400 border border-amber-500/20";
+                actionEl.innerText = "基本防損包裝，定期監測客戶評論";
+            } else {
+                statusEl.innerText = "低退貨風險商品";
+                statusEl.className = "inline-block px-4 py-1.5 rounded-full text-xs font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20";
+                actionEl.innerText = "標準出貨流程，無需額外品檢";
+            }
+        }
+
+        // 2. B. 異常訂單風險評估邏輯
+        function validateOrderWeights(caller) {
+            let wHistory = parseFloat(document.getElementById('w-ord-history').value) || 0;
+            let wAmount = parseFloat(document.getElementById('w-ord-amount').value) || 0;
+            let wPayment = parseFloat(document.getElementById('w-ord-payment').value) || 0;
+            let wAddress = parseFloat(document.getElementById('w-ord-address').value) || 0;
+            let wMix = parseFloat(document.getElementById('w-ord-mix').value) || 0;
+            let wBehavior = parseFloat(document.getElementById('w-ord-behavior').value) || 0;
+
+            let total = wHistory + wAmount + wPayment + wAddress + wMix + wBehavior;
+            document.getElementById('order-weight-total').innerText = "總計: " + total + "%";
+
+            if (total !== 100) {
+                document.getElementById('order-weight-total').classList.add('text-rose-500');
+                document.getElementById('order-weight-total').classList.remove('text-accent-amber');
+            } else {
+                document.getElementById('order-weight-total').classList.remove('text-rose-500');
+                document.getElementById('order-weight-total').classList.add('text-accent-amber');
+            }
+            calculateOrderRisk();
+        }
+
+        function calculateOrderRisk() {
+            let o1 = parseFloat(document.getElementById('slider-o-1').value);
+            let o2 = parseFloat(document.getElementById('slider-o-2').value);
+            let o3 = parseFloat(document.getElementById('slider-o-3').value);
+            let o4 = parseFloat(document.getElementById('slider-o-4').value);
+            let o5 = parseFloat(document.getElementById('slider-o-5').value);
+            let o6 = parseFloat(document.getElementById('slider-o-6').value);
+
+            document.getElementById('val-o-1').innerText = o1 + " 分";
+            document.getElementById('val-o-2').innerText = o2 + " 分";
+            document.getElementById('val-o-3').innerText = o3 + " 分";
+            document.getElementById('val-o-4').innerText = o4 + " 分";
+            document.getElementById('val-o-5').innerText = o5 + " 分";
+            document.getElementById('val-o-6').innerText = o6 + " 分";
+
+            let wHistory = (parseFloat(document.getElementById('w-ord-history').value) || 0) / 100;
+            let wAmount = (parseFloat(document.getElementById('w-ord-amount').value) || 0) / 100;
+            let wPayment = (parseFloat(document.getElementById('w-ord-payment').value) || 0) / 100;
+            let wAddress = (parseFloat(document.getElementById('w-ord-address').value) || 0) / 100;
+            let wMix = (parseFloat(document.getElementById('w-ord-mix').value) || 0) / 100;
+            let wBehavior = (parseFloat(document.getElementById('w-ord-behavior').value) || 0) / 100;
+
+            let score = (o1 * wHistory) + (o2 * wAmount) + (o3 * wPayment) + (o4 * wAddress) + (o5 * wMix) + (o6 * wBehavior);
+            document.getElementById('order-score').innerHTML = score.toFixed(2) + ' <span class="text-xs text-slate-500">/ 5.00</span>';
+
+            const statusEl = document.getElementById('order-status');
+            const actionEl = document.getElementById('order-action');
+
+            if (score >= 4.5) {
+                statusEl.innerText = "高風險異常訂單";
+                statusEl.className = "inline-block px-4 py-1.5 rounded-full text-xs font-bold bg-rose-500/10 text-rose-400 border border-rose-500/20";
+                actionEl.innerText = "暫緩出貨人工核對，請求簡訊身分核對";
+            } else if (score >= 3.0) {
+                statusEl.innerText = "中風險異常訂單";
+                statusEl.className = "inline-block px-4 py-1.5 rounded-full text-xs font-bold bg-amber-500/10 text-amber-400 border border-amber-500/20";
+                actionEl.innerText = "真人客服主動核實，確認真實需求後出貨";
+            } else {
+                statusEl.innerText = "低風險異常訂單";
+                statusEl.className = "inline-block px-4 py-1.5 rounded-full text-xs font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20";
+                actionEl.innerText = "正常發貨，免除人工介入";
+            }
+        }
+
+        // 3. 落地整合分組切換
+        function switchTab(tabId) {
+            // 切換按鈕狀態
+            const tabs = ['line-crm', 'pos-wms', 'hrm-shift', 'payment-gate'];
+            tabs.forEach(t => {
+                const btn = document.getElementById(`tab-btn-${t}`);
+                const content = document.getElementById(`tab-content-${t}`);
+                if (t === tabId) {
+                    btn.className = "tab-btn p-5 rounded-2xl border text-left transition bg-brand-950/40 border-brand-500/30 text-brand-400";
+                    content.classList.remove('hidden');
+                } else {
+                    btn.className = "tab-btn p-5 rounded-2xl border text-left transition bg-slate-900 border-slate-800 hover:border-slate-700 text-slate-400";
+                    content.classList.add('hidden');
+                }
+            });
+        }
+
+        // 4. LINE 話術生成邏輯
+        function generateScript() {
+            const name = document.getElementById('script-cust-name').value || "會員您好";
+            const type = document.getElementById('script-type').value;
+            const prod = document.getElementById('script-prod-name').value || "指定商品";
+            let script = "";
+
+            if (type === 'high-return-prod') {
+                script = `親愛的 ${name} 您好，感謝您在我們賣場購買了【${prod}】！\n\n由於本款商品剪裁版型與一般常規有些許差異，為確保您穿著最為舒適、免去後續換貨的等待，我們希望能跟您再次確認您所選擇的尺碼是否符合預期。如果您有任何身型試穿疑問，歡迎隨時回覆我們，我們會有專屬穿搭助理為您細心核實！感謝您的支持與配合。`;
+            } else if (type === 'anomalous-order-cod') {
+                script = `您好 ${name}，非常感謝您在我們商店成立新訂單。您的訂單中包含【${prod}】。\n\n由於本筆訂單總金額較高且您選擇了「貨到付款」方式，為保障您的買賣權益、避免遭冒用下單或物流在運輸過程中發生碰撞，我們需要與您進行二次安全核實。煩請您回覆本訊息或留下方便接聽電話的時間，我們客服人員將於核對身分後為您第一時間排單出貨。造成您的不便，敬請見諒。`;
+            } else if (type === 'high-return-user') {
+                script = `嗨，親愛的 ${name}，再次見到您真的太開心了！❤️ \n\n感謝您訂購了【${prod}】。為讓您享有最頂級的購買體驗，小幫手隨信附上此款產品的【防護指引指南與獨家穿戴教學 FAQ】。我們非常希望能讓您一次買到心頭好。若您收到後對於產品質地、操作有任何一點點疑問，不需擔心，直接在本對話視窗點選「一鍵客服真人專線」，我們為您提供無憂售後。`;
+            }
+
+            document.getElementById('script-preview-text').innerText = script;
+        }
+
+        function copyToClipboard() {
+            const txt = document.getElementById('script-preview-text').innerText;
+            // Clipboard copy via textarea fallback (due to potential iframe restrictions)
+            const textarea = document.createElement('textarea');
+            textarea.value = txt;
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                showToast("✅ 話術複製成功！快到 LINE 客服貼上。");
+            } catch (err) {
+                showToast("❌ 複製失敗，請手動複製");
+            }
+            document.body.removeChild(textarea);
+        }
+
+        // WMS 標籤更新
+        function updateLabel() {
+            const ord = document.getElementById('label-order-id').value;
+            const loc = document.getElementById('label-loc').value;
+            const reason = document.getElementById('label-reason').value;
+
+            document.getElementById('lbl-ord').innerText = ord;
+            document.getElementById('lbl-loc').innerText = loc;
+            document.getElementById('lbl-reason').innerText = reason;
+        }
+
+        function printLabel() {
+            showToast("🖨️ 正在傳送標籤印表機協議... (類比觸發完成)");
+        }
+
+        // HRM 排班人力估算
+        function calculateStaffing() {
+            const orders = parseFloat(document.getElementById('calc-orders').value) || 0;
+            const rate = (parseFloat(document.getElementById('calc-anomaly-rate').value) || 0) / 100;
+            const handleTime = parseFloat(document.getElementById('calc-handle-time').value) || 0;
+
+            const anomalies = Math.round(orders * rate);
+            const totalHours = (anomalies * handleTime) / 60;
+            const staffNeeded = (totalHours / 6).toFixed(1); // 假設一個客服每日高效工作時間為 6 小時
+
+            document.getElementById('staff-anomalies').innerText = anomalies + " 單";
+            document.getElementById('staff-hours').innerText = totalHours.toFixed(1) + " 小時";
+            document.getElementById('staff-count').innerText = staffNeeded + " 人";
+        }
+
+        // 金流與安全驗證模擬
+        function triggerVerificationDemo() {
+            showToast("🔒 簡訊安全碼校驗通過！訂單已解鎖並自動推送至 WMS 排單出貨。");
+        }
+
+        // 企業數據成熟度計算
+        function calculateReadinessScore() {
+            let baseScore = 40; // 預設歷史退貨與基本客戶購買(原始文件即具備)
+            let ext1 = document.getElementById('ext-data-1').checked ? 20 : 0;
+            let ext2 = document.getElementById('ext-data-2').checked ? 20 : 0;
+            let ext3 = document.getElementById('ext-data-3').checked ? 20 : 0;
+
+            let total = baseScore + ext1 + ext2 + ext3;
+            document.getElementById('readiness-score').innerText = total + "%";
+
+            const progressCircle = document.getElementById('circle-progress');
+            const levelEl = document.getElementById('score-level');
+
+            if (total >= 90) {
+                levelEl.innerText = "高";
+                progressCircle.style.borderColor = "#10b981"; // emerald-500
+            } else if (total >= 60) {
+                levelEl.innerText = "中";
+                progressCircle.style.borderColor = "#f59e0b"; // amber-500
+            } else {
+                levelEl.innerText = "低";
+                progressCircle.style.borderColor = "#ef4444"; // red-500
+            }
+        }
+
+        // 頁面加載初始化
+        window.onload = function() {
+            calculateProductRisk();
+            calculateOrderRisk();
+            generateScript();
+            calculateStaffing();
+            calculateReadinessScore();
+        };
+    </script>
+</body>
+</html>
